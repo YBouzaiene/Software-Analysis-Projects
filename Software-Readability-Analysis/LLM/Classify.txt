@@ -1,0 +1,34 @@
+Implement the `loadDataset(String filePath)` method to load a CSV file using the WEKA library, where the class attribute is always the last column. 
+It should return a `weka.core.Instances` object with the class index set to the last attribute. 
+Then, implement the `trainAndEvaluate(Instances dataset)` method to train a `weka.classifiers.functions.Logistic` classifier and evaluate it using 10-fold cross-validation with a fixed random seed of 1. 
+
+public static Instances loadDataset(File data) throws IOException {
+        try {
+            // Create CSVLoader
+            weka.core.converters.CSVLoader loader = new weka.core.converters.CSVLoader();
+            loader.setSource(data);
+
+            // Load dataset
+            Instances dataset = loader.getDataSet();
+            
+            // Set class index to last attribute (Truth column)
+            dataset.setClassIndex(dataset.numAttributes() - 1);
+            
+            return dataset;
+        } catch (Exception e) {
+            throw new IOException("Failed to load dataset: " + e.getMessage(), e);
+        }
+    }
+
+    public static Evaluation trainAndEvaluate(Instances dataset) throws Exception {
+        // Create and configure the logistic classifier
+        Classifier classifier = new Logistic();
+        
+        // Create evaluator with the dataset
+        Evaluation evaluation = new Evaluation(dataset);
+        
+        // Perform 10-fold cross-validation with seed = 1
+        evaluation.crossValidateModel(classifier, dataset, 10, new Random(1));
+        
+        return evaluation;
+    }
