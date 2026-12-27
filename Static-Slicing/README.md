@@ -66,9 +66,9 @@ java -jar target/slicer.jar \
   -m <methodName>:<descriptor> \
   -v <variable> \
   -l <lineNumber> \
-  [--xml] \
-  [--source <path/to/Source.java>] \
-  [--output <output-file>]
+  [-x] \
+  [-s <path/to/Source.java>] \
+  [-t <output-file>]
 ```
 
 **Example:**
@@ -86,9 +86,9 @@ java -jar target/slicer.jar \
 | `-m` | Method in `name:descriptor` format, e.g. `loop:(I)V` |
 | `-v` | Variable name at the slicing criterion |
 | `-l` | Source line number of the slicing criterion |
-| `--xml` | Emit output as XML instead of plain text |
-| `--source` | Path to the `.java` source file (enables source-line output) |
-| `--output` | Write results to a file instead of stdout |
+| `-x`, `--xmlfile` | Emit the result as XML |
+| `-s`, `--sourcefile` | Path to the `.java` source file (prints source lines) |
+| `-t`, `--targetfile` | Write the result to a file instead of stdout |
 
 The entry point class is `de.uni_passau.fim.se2.sa.slicing.SlicerMain`.
 
@@ -96,11 +96,11 @@ The entry point class is `de.uni_passau.fim.se2.sa.slicing.SlicerMain`.
 
 ## Output formats
 
-**Source lines** (default when `--source` is provided): prints the line numbers of statements in the slice.
+**Source lines** (when `-s` is given): prints the line numbers of statements in the slice.
 
-**Bytecode**: prints the bytecode instructions belonging to the slice.
+**Bytecode** (default): prints the bytecode instructions belonging to the slice.
 
-**XML** (`--xml`): structured output suitable for tooling or automated comparison against `expected-results/`.
+**XML** (`-x`): structured output suitable for tooling or automated comparison against `expected-results/`.
 
 ---
 
@@ -108,5 +108,5 @@ The entry point class is `de.uni_passau.fim.se2.sa.slicing.SlicerMain`.
 
 - Works on any compiled Java `.class` file — no source code required for bytecode or XML output.
 - Analysis is purely static; it does not execute the program or track runtime values.
-- Dynamic slicing (agent-based instrumentation + test execution) is scaffolded but not yet implemented.
+- Dynamic slicing (`-d`) is not implemented: the instrumentation agent exists, but test execution and graph simplification are missing.
 - Interprocedural analysis is not supported — slicing is performed within a single method.

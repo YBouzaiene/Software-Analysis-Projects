@@ -68,7 +68,7 @@ This is not a full interprocedural analysis — callees with branching or comple
 
 ## Build and run
 
-**Requirements:** Java 11+, Maven 3.6+
+**Requirements:** JDK 21, Maven 3.6+
 
 **Build:**
 ```bash
